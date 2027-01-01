@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Cruises, May–July 2028</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fbfaf5;color:#294b55;font-family:"Nunito","Nunito Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5}
+main{max-width:1000px;margin:0 auto;padding:28px 20px 48px}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:#176f80;text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{color:#0d4f60}
+:focus-visible{outline:3px solid #438fa0;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+.hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(145deg,#dff3f0 0%,#d9eef7 55%,#e7e5f7 100%);padding:38px 40px 100px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#3f737b;margin-bottom:10px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.12;letter-spacing:-.03em;color:#244d59}
+.hero .sub{margin-top:12px;font-size:18px;max-width:430px;color:#3b616a}
+.ship{width:290px;max-width:43%;height:auto;flex-shrink:0;position:relative;z-index:1}
+.boat{animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-1.5deg)}}
+.waves{position:absolute;bottom:0;left:0;width:100%;height:78px;display:block}
+.intro{padding:20px 6px 0;color:#536e74;font-size:14px}
+h2{font-size:23px;letter-spacing:-.015em;margin:32px 0 14px;display:flex;align-items:center;gap:9px}
+.picks{background:#fff4dc;border:1px solid #f3e7ca;border-radius:24px;padding:24px}
+.picks h2{margin:0 0 16px}
+.pick-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.pick{background:#fffdf7;border-radius:17px;padding:16px 18px;grid-column:span 2}
+.pick:first-child{order:0}
+.pick:nth-child(4),.pick:nth-child(5){grid-column:span 3}
+.pick-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#687c7c;font-weight:700;margin-bottom:6px}
+.pick h3{font-size:17px;line-height:1.35}
+.pick h3 a{text-decoration:none;color:#215d68}
+.pick h3 a:hover{text-decoration:underline}
+.pick p{margin-top:8px;font-size:14px;line-height:1.5;color:#50666a}
+.price small{font-size:12px;font-weight:500}
+.filters{margin-top:32px;background:#fff;border:1px solid #e5ece7;border-radius:22px;padding:20px 22px}
+.filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.filter-title{font-size:17px;margin:0 8px 0 0;flex-basis:100%}
+.chip,.segmented button{border:1px solid #dce7e3;background:#f7faf7;border-radius:999px;padding:9px 16px;min-height:42px;font-size:14px;font-weight:700}
+.chip[aria-pressed="true"],.segmented button[aria-pressed="true"]{background:#347e83;border-color:#347e83;color:#fff}
+.chip:hover{border-color:#7caaa8}
+.segmented{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.segmented>span{font-size:14px;color:#536e74;margin-right:2px}
+.filter-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:13px;color:#5d7579}
+.reset{background:none;border:0;color:#176f80;text-decoration:underline;padding:4px 0;font-size:13px}
+.regions{margin-top:20px;display:flex;flex-direction:column;gap:14px}
+details{background:#fff;border:1px solid #e5ece7;border-radius:22px;overflow:hidden}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:15px;padding:18px 22px;background:var(--tint)}
+summary::-webkit-details-marker{display:none}
+.icon{width:46px;height:46px;border-radius:15px;background:rgba(255,255,255,.7);display:grid;place-items:center;font-size:25px;flex:none}
+.sumtext{flex:1;min-width:0}
+.sumtext h3{font-size:19px;line-height:1.3}
+.sumtext p{font-size:13px;color:#4e686c;margin-top:3px}
+.chev{width:10px;height:10px;border-right:2.5px solid #476b70;border-bottom:2.5px solid #476b70;transform:rotate(45deg);margin:0 8px 4px;flex:none;transition:transform .15s}
+details[open] .chev{transform:rotate(225deg);margin-bottom:-4px}
+.body{padding:16px}
+.sailing{display:grid;grid-template-columns:76px minmax(0,1fr) 145px;gap:16px;padding:18px;border:1px solid #edf0e9;border-radius:16px;background:#fffefb;margin-bottom:10px;align-items:center}
+.sailing:last-child{border-bottom:1px solid #edf0e9;margin-bottom:0}
+.date{text-align:center;background:var(--tint);border-radius:14px;padding:8px 5px;align-self:center}
+.date span{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#466b70}
+.date b{display:block;font-size:25px;line-height:1.15;color:#294f58}
+.ship-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.ship-line a{font-size:17px;font-weight:800;text-decoration:none;color:#1d6570}
+.ship-line a:hover{text-decoration:underline}
+.line{font-size:12px;color:#60777a}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;line-height:1.6}
+.nights{background:#e5f2eb;color:#326c57}
+.seven{background:#eee9f8;color:#65558b}
+.over{background:#fcebd9;color:#91602e}
+.route{margin-top:7px;font-size:14px;font-weight:700}
+.ports{font-size:14px;color:#4b666b;margin-top:2px;overflow-wrap:anywhere}
+.extra{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px;font-size:13px;color:#64777a}
+.extra .warn{color:#8b6743}
+.cost{text-align:right;border-left:1px solid #eef0e9;padding-left:16px}
+.cost strong{display:block;font-size:23px;line-height:1.2;color:#28545b}
+.cost span{display:block;font-size:12px;color:#60777a;margin-top:3px}
+.group{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#668083;margin:20px 4px 10px}
+.group:first-child{margin-top:2px}
+.empty{padding:18px;text-align:center;color:#60777a}
+footer{margin-top:32px;padding:22px 24px;background:#f0f3ec;border-radius:22px;color:#526a6d;font-size:14px}
+footer h2{font-size:17px;margin:0 0 8px;color:#294b55}
+.bye{text-align:center;margin-top:24px;color:#72888a;font-size:13px}
+@media(max-width:760px){
+.pick,.pick:nth-child(4),.pick:nth-child(5){grid-column:span 3}
+.pick:first-child{grid-column:1/-1}
+.segmented{margin-left:0}
+}
+@media(max-width:600px){
+main{padding:12px 12px 32px}
+.hero{padding:28px 22px 68px;border-radius:22px;display:block;min-height:0}
+.ship{width:170px;max-width:60%;display:block;margin:10px auto -18px}
+.hero .sub{font-size:16px;margin-top:10px}
+.waves{height:55px}
+.picks{padding:16px}
+.pick-grid{display:flex;flex-direction:column}
+.filters{padding:16px}
+.filter-row{gap:8px}
+.chip{flex:1}
+.segmented{width:100%}
+h2{font-size:21px}
+summary{padding:14px;gap:11px}
+.icon{width:40px;height:40px;border-radius:13px;font-size:22px}
+.sumtext h3{font-size:17px}
+.body{padding:10px}
+.sailing{grid-template-columns:52px minmax(0,1fr);gap:10px;padding:14px 12px}
+.date{align-self:start;padding:6px 2px}
+.date b{font-size:21px}
+.ship-line a{font-size:16px}
+.cost{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;text-align:left;border-left:0;border-top:1px solid #eef0e9;padding:9px 0 0}
+.cost strong{font-size:19px}
+.cost span{margin:0}
+.cost .inside:after{content:"";margin-right:5px}
+footer{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<div>
+<p class="eyebrow">A little time at sea</p>
+<h1>Cruises,<br>May–July 2028</h1>
+<p class="sub">7–10 night sailings outside the Caribbean, $1,400 or less per person inside</p>
+</div>
+<svg class="ship" viewBox="0 0 320 230" role="img" aria-label="Cartoon cruise ship on the ocean">
+<circle cx="263" cy="51" r="27" fill="#fff2c7"/>
+<g fill="#fff" opacity=".85"><path d="M24 58c0-12 14-18 23-11 7-20 34-19 40-2 18-5 29 7 25 17H30c-4 0-6-1-6-4z"/><path d="M204 28c1-9 11-13 18-8 7-14 25-11 28 1 14-2 19 10 14 14h-57c-3 0-4-3-3-7z"/></g>
+<g fill="none" stroke="#739da6" stroke-width="2.5" stroke-linecap="round"><path d="M180 46q5-6 10 0q5-6 10 0"/><path d="M35 101q4-5 8 0q4-5 8 0"/></g>
+<g class="boat">
+<path d="M156 46V22" stroke="#527f86" stroke-width="3" stroke-linecap="round"/>
+<path d="M158 23l25 8-25 8z" fill="#f2a69a"/>
+<path d="M111 83l5-39h25l-3 39zM161 83l3-39h25l-2 39z" fill="#f4b8a5"/>
+<path d="M115 51h25M163 51h25" stroke="#fffaf0" stroke-width="8"/>
+<circle cx="131" cy="30" r="5" fill="#fff" opacity=".8"/><circle cx="124" cy="18" r="7" fill="#fff" opacity=".65"/>
+<rect x="94" y="77" width="145" height="36" rx="12" fill="#fffdf6"/>
+<path d="M65 108h204l-10 33H73z" fill="#fffdf6"/>
+<rect x="104" y="87" width="19" height="15" rx="5" fill="#a6d3d8"/><rect x="134" y="87" width="19" height="15" rx="5" fill="#a6d3d8"/><rect x="164" y="87" width="19" height="15" rx="5" fill="#a6d3d8"/><rect x="194" y="87" width="19" height="15" rx="5" fill="#a6d3d8"/><rect x="220" y="87" width="10" height="15" rx="4" fill="#a6d3d8"/>
+<g fill="#b8dcdf"><rect x="82" y="117" width="20" height="13" rx="5"/><rect x="113" y="117" width="20" height="13" rx="5"/><rect x="144" y="117" width="20" height="13" rx="5"/><rect x="175" y="117" width="20" height="13" rx="5"/><rect x="206" y="117" width="20" height="13" rx="5"/><rect x="237" y="117" width="15" height="13" rx="5"/></g>
+<path d="M40 137h247l-23 42c-3 6-9 9-17 9H75c-9 0-15-4-18-11z" fill="#6ba9ae"/>
+<path d="M44 142h239" stroke="#fffdf6" stroke-width="7" stroke-linecap="round"/>
+<g fill="#eaf6ed"><circle cx="82" cy="162" r="4.5"/><circle cx="109" cy="162" r="4.5"/><circle cx="213" cy="162" r="4.5"/><circle cx="240" cy="162" r="4.5"/></g>
+<g stroke="#315f66" stroke-width="3" stroke-linecap="round" fill="none"><path d="M148 156q3-4 6 0M170 156q3-4 6 0M156 164q6 6 12 0"/></g>
+<ellipse cx="141" cy="165" rx="5" ry="3" fill="#f3b9ad"/><ellipse cx="183" cy="165" rx="5" ry="3" fill="#f3b9ad"/>
+</g>
+<path d="M4 190q20-12 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0v35H4z" fill="#b6dedc"/>
+<path d="M25 209q15-7 30 0m25 0q15-7 30 0m65-3q15-7 30 0m30 0q15-7 30 0" fill="none" stroke="#effaf5" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<svg class="waves" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38C150 0 300 75 450 35S750 0 900 38s220 25 300-5v67H0z" fill="#bde2df" opacity=".55"/><path d="M0 65c160-40 300 25 480-5s300-35 450 0 180 10 270-10v50H0z" fill="#a8d5d5" opacity=".5"/><path d="M0 87c200-25 350 15 550-8s430-20 650 0v21H0z" fill="#96cbd0" opacity=".4"/></svg>
+</header>
+<p class="intro">Inside-cabin prices are per person. Most were checked Jan 1, 2027 on Direct Line Cruises; a few links go to Gangwaze. Tap a ship name to open the listing. Prices change, so confirm before booking.</p>
+
+<section class="picks" style="margin-top:24px" aria-labelledby="picks-title">
+<h2 id="picks-title"><span aria-hidden="true">🐚</span> Top picks</h2>
+<div class="pick-grid" id="picks"></div>
+</section>
+
+<section class="filters" aria-labelledby="filter-title">
+<div class="filter-row">
+<h2 class="filter-title" id="filter-title">Find your cruise</h2>
+<button type="button" class="chip" id="long" aria-pressed="false">8–10 nights only</button>
+<button type="button" class="chip" id="cheap" aria-pressed="false">$1,000 or less</button>
+<div class="segmented" role="group" aria-label="Cruise line"><span>Cruise line</span>
+<button type="button" data-line="All" aria-pressed="true">All</button>
+<button type="button" data-line="Carnival" aria-pressed="false">Carnival</button>
+<button type="button" data-line="Princess" aria-pressed="false">Princess</button>
+</div>
+</div>
+<div class="filter-foot"><span id="count" aria-live="polite"></span><button type="button" class="reset" id="reset" hidden>Clear filters</button></div>
+</section>
+
+<h2>Explore by region</h2>
+<div class="regions" id="regions"></div>
+
+<footer>
+<h2>Good to know</h2>
+<p>Carnival and Princess are listed first in each region, then the other lines, each by date. "7 nights" is marked because your target is 8–10. "Slightly over $1,000" means $1,001–$1,400. Port lists come from one sailing on that route, so a repeated date can differ a little. The Carnival Splendor June 25 Sydney sailing is saved separately and left off. Caribbean and Bahamas sailings are excluded.</p>
+</footer>
+<p class="bye">Happy sailing 🐟</p>
+</main>
+<noscript><p>Please enable JavaScript to view the cruise listings.</p></noscript>
+<script>
+const DATA = "L=Carnival|Princess|Royal Caribbean|Holland America|Cunard|Celebrity|Norwegian|MSC|Costa|Virgin Voyages\nS=Carnival Splendor|Carnival Adventure|Carnival Spirit|Carnival Legend|Carnival Encounter|Carnival Panorama|Carnival Miracle|Crown Princess|Star Princess|Discovery Princess|Royal Princess|Sun Princess|Diamond Princess|Island Princess|Ruby Princess|Emerald Princess|Coral Princess|Sky Princess|Sapphire Princess|Voyager of the Seas|Rhapsody of the Seas|Explorer of the Seas|Liberty of the Seas|Serenade of the Seas|Odyssey of the Seas|Jewel of the Seas|Ovation of the Seas|Anthem of the Seas|Freedom of the Seas|Mariner of the Seas|Koningsdam|Westerdam|Eurodam|Noordam|Rotterdam|Zaandam|Zuiderdam|Oosterdam|Nieuw Amsterdam|Queen Elizabeth|Queen Anne|Queen Mary 2|Celebrity Edge|Celebrity Equinox|Celebrity Summit|Celebrity Millennium|Celebrity Infinity|Norwegian Gem|Norwegian Bliss|Norwegian Luna|Norwegian Breakaway|Norwegian Encore|Norwegian Pearl|Norwegian Jade|Norwegian Bella|Norwegian Joy|MSC Poesia|MSC Musica|MSC Fantasia|MSC Virtuosa|MSC Seashore|MSC Divina|MSC World Europa|MSC Orchestra|MSC Lirica|MSC Armonia|MSC Euribia|MSC Meraviglia|MSC Splendida|Costa Toscana|Costa Fascinosa|Costa Smeralda|Costa Pacifica|Costa Favolosa|Costa Deliziosa|Costa Serena|Brilliant Lady|Valiant Lady|Scarlet Lady|Caribbean Princess\nF=Sydney|Seattle|San Francisco|Brisbane|Los Angeles|Baltimore|Vancouver|Anchorage (Whittier)|Barcelona|Civitavecchia|Tokyo|Whittier|Rome|Athens (Piraeus)|Southampton|Athens|Ravenna|Copenhagen|Seward|Lisbon|Rome (Civitavecchia)|Rotterdam|Amsterdam|Reykjavik|Civitavecchia|Piraeus (Athens)|Civitavecchia|New York|Trieste|Venice|Honolulu|Bayonne|Philadelphia|Boston|Venice (Ravenna)|Piraeus Athens|Palermo|Marseille|Marmaris|Genoa|Livorno|Cannes|Naples|Valencia|Ancona|Brindisi|Valletta|Palma De Mallorca|Bari|Split|Kiel|Cagliari|Warnemuende|Stockholm|Savona|Toulon|Istanbul|Hamburg|Marghera (Venice)|Helsinki\nD=south-pacific|alaska|mexican-riviera|australia|bermuda|mediterranean|japan|europe|western-mediterranean|eastern-mediterranean|pacific-coastal|eastern-europe|northern-europe|western-europe|norway|transatlantic|southern-europe|hawaii|eastern-mediterranean-from-athens|G:costa-cruises/costa-fascinosa/2028-05-06/7-nights|G:costa-cruises/costa-fascinosa/2028-05-13/7-nights|G:virgin-voyages/valiant-lady/2028-05-07/7-nights|G:virgin-voyages/valiant-lady/2028-05-21/7-nights|G:virgin-voyages/valiant-lady/2028-05-28/7-nights|G:virgin-voyages/valiant-lady/2028-07-02/7-nights|baltic-sea\nP\nMystery Island, Vila, Lifou, Noumea^Mystery Island\nKetchikan, Endicott Arm, Skagway, Juneau, Victoria^^Juneau/Ketchikan hills\nSitka, Juneau, Skagway, Endicott Arm, Ketchikan, Victoria^^Juneau/Ketchikan hills\nEndicott Arm, Skagway, Juneau, Ketchikan, Victoria^^Juneau/Ketchikan hills\nNoumea, Mystery Island, Lifou^Mystery Island\nJuneau, Skagway, Endicott Arm, Ketchikan (Ward Cove), Prince Rupert^^Juneau/Ketchikan hills\nPuerto Vallarta, Mazatlan, La Paz, Cabo San Lucas^Cabo San Lucas\nAirlie Beach, Cairns, Willis Island (scenic), Moreton Island^Moreton Island\nLifou, Mystery Island, Vila, Santo^Mystery Island\nBermuda\nNoumea, Lifou, Vila, Mystery Island^Mystery Island\nJuneau, Skagway, Icy Strait Point, Ketchikan, Victoria^^Juneau/Ketchikan hills\nKetchikan, Icy Strait Point, Juneau, Skagway^^Juneau/Ketchikan hills\nKetchikan, Juneau, Skagway^^Juneau/Ketchikan hills\nJuneau, Skagway, Ketchikan, Victoria^^Juneau/Ketchikan hills\nMallorca (Palma), Marseille, Corsica (Ajaccio), Genoa, La Spezia\nShimizu, Kochi, Hiroshima, Busan, South Korea, Nagasaki, Kagoshima\nSkagway, Juneau, Wrangell, Prince Rupert^^Juneau/Ketchikan hills\nIcy Strait Point, Juneau, Ketchikan^^Juneau/Ketchikan hills\nNaples, Sicily (Palermo), Crete (Chania), Kusadasi, Mykonos^Mykonos\nKetchikan, Juneau, Skagway, Victoria^^Juneau/Ketchikan hills\nJuneau, Skagway, Ketchikan^^Juneau/Ketchikan hills\nSkagway, Juneau, Ketchikan^^Juneau/Ketchikan hills\nHaugesund, Skjolden/Sognefjord, Olden, Stavanger\nBar, Corfu, Sicily (Messina), Naples^Bar\nKagoshima, Jeju (Seogwipo), South Korea, Kochi, Nagoya\nJuneau, Skagway, Sitka, Victoria^^Juneau/Ketchikan hills\nSicily (Palermo), Valletta, Malta, Santorini, Rhodes, Mykonos^Santorini, Mykonos^Santorini\nAmalfi Coast (Salerno), Sicily (Messina), Olympia, Corfu, Zadar\nCartagena, Palma De Mallorca, Marseille, La Spezia, Rome (Civitavecchia), Naples\nSan Francisco, Astoria, Seattle, Victoria\nSantorini, Ephesus (Kusadasi), Mykonos, Naples^Santorini, Mykonos^Santorini\nStockholm, Helsinki, Tallinn, Riga\nSitka, Skagway, Juneau, Victoria^^Juneau/Ketchikan hills\nKetchikan, Juneau, Icy Strait Point, Sitka, Skagway^^Juneau/Ketchikan hills\nMykonos, Athens (Piraeus), Santorini, Split^Santorini, Mykonos^Santorini\nOlympia, Ephesus (Kusadasi), Rhodes, Santorini, Mykonos^Santorini, Mykonos^Santorini\nSitka, Juneau, Icy Strait Point, Ketchikan^^Juneau/Ketchikan hills\nParis (Le Havre), Bilbao, La Coruna, Vigo\nPalma De Mallorca, Marseille, La Spezia, Rome (Civitavecchia), Naples\nJuneau, Skagway, Icy Strait Point, Ketchikan^^Juneau/Ketchikan hills\nPorto, Tangier, Morocco, Casablanca, Morocco, Palma De Mallorca\nKetchikan (Ward Cove), Icy Strait Point, Sitka, Skagway^^Juneau/Ketchikan hills\nValletta, Malta, Rhodes, Mykonos, Santorini^Santorini, Mykonos^Santorini\nOlympia, Alexandria, Egypt, Santorini^Santorini^Santorini\nSantorini, Ephesus (Kusadasi), Mykonos, Valletta, Malta^Santorini, Mykonos^Santorini\nRotterdam, Copenhagen, Oslo, Hamburg\nMalaga, Tangier, Morocco, Casablanca, Morocco, Porto\nProvence (Toulon), La Spezia, Rome (Civitavecchia), Amalfi Coast (Salerno)\nSicily (Messina), Chania (Souda), Crete, Santorini, Mykonos^Santorini, Mykonos^Santorini\nKoper, Slovenia, Dubrovnik, Mykonos, Rhodes, Santorini^Santorini, Mykonos^Santorini, Dubrovnik\nRhodes, Mykonos, Ephesus (Kusadasi), Santorini, Chania (Souda), Crete^Santorini, Mykonos^Santorini\nNaples, Sicily (Palermo), Cagliari, Sardinia, La Spezia, Provence (Toulon)\nTracy Arm Inlet, Juneau, Skagway, Glacier Bay National Park, Ketchikan^^Juneau/Ketchikan hills\nPuget Sound, Juneau, Glacier Bay National Park, Icy Strait Point, Sitka, Ketchikan, Victoria^^Juneau/Ketchikan hills\nKetchikan, Juneau, Skagway, Glacier Bay National Park, College Fjord^^Juneau/Ketchikan hills\nPuget Sound, Juneau, Sitka, Ketchikan, Victoria^^Juneau/Ketchikan hills\nHaugesund, Eidfjord, Bergen, Lerwick, Shetland Islands\nAlesund, Skjolden, Eidfjord, Bergen\nGlacier Bay National Park, Skagway, Juneau, Ketchikan^^Juneau/Ketchikan hills\nGrundarfjordur, Heimaey, Westman Islands, Runavik, Faroe Islands, Kirkwall\nAlexandria, Egypt, Rhodes, Mykonos^Mykonos\nKotor, Kerkira, Nisos Kerkira (Corfu), Messina, Naples (Pompeii/Amalfi)\nLivorno (Florence/Pisa), Portofino, Marseille, Gibraltar\nValletta, Malta, Souda (Chania), Santorini, Kusadasi^Santorini^Santorini\nCadiz, Cartagena, Ajaccio, Corsica\nGijon, Getxo, La Rochelle, Cherbourg\nno port stops\nValletta, Malta, Kotor, Split, Zadar\nDubrovnik, Corfu, Cephalonia, Messina Strait(Transit), Naples^^Dubrovnik\nTarragona, Marseille, Ajaccio, Corsica, La Spezia\nDubrovnik, Corfu, Messina, Sicily, Messina Strait(Transit), Palma De Mallorca^^Dubrovnik\nKailua Kona, Hilo^Kona\nKetchikan, Sitka, Icy Strait Point, Juneau^^Juneau/Ketchikan hills\nBermuda\nKetchikan, Juneau, Skagway, Endicott Arm & Dawes Glacier^^Juneau/Ketchikan hills\nIcy Strait Point, Juneau, Ketchikan (Ward Cove)^^Juneau/Ketchikan hills\nKetchikan, Endicott Arm & Dawes Glacier, Juneau, Skagway Inside Passage, Victoria^^Juneau/Ketchikan hills\nSantorini, Alexandria, Egypt, Mykonos^Santorini, Mykonos^Santorini\nSeydisfjordur, Akureyri, Isafjordur\nSantorini, Alexandria, Egypt, Rhodes, Mykonos^Santorini, Mykonos^Santorini\nBermuda, Virginia Beach (Norfolk)\nKetchikan (Ward Cove), Juneau, Endicott Arm Dawes Glacier, Icy Strait Point, Victoria^^Juneau/Ketchikan hills\nJuneau, Skagway, Glacier Bay, Ketchikan (Ward Cove), Victoria^^Juneau/Ketchikan hills\nSantorini, Katakolon, Kotor, Dubrovnik, Koper, Slovenia^Santorini^Santorini, Dubrovnik\nInside Passage, Ketchikan (Ward Cove), Juneau, Skagway, Glacier Bay^^Juneau/Ketchikan hills\nAmalfi Coast (Salerno), Civitavecchia, Livorno, Marseille, Palma Majorca\nDubrovnik, Kotor, Katakolon, Mykonos, Santorini^Santorini, Mykonos^Santorini, Dubrovnik\nHubbard Glacier, Icy Strait Point, Glacier Bay, Juneau, Skagway, Ketchikan (Ward Cove), Inside Passage^^Juneau/Ketchikan hills\nEndicott Arm Dawes Glacier, Icy Strait Point, Sitka, Ketchikan (Ward Cove), Victoria^^Juneau/Ketchikan hills\nKetchikan, Icy Strait Point, Juneau, Victoria^^Juneau/Ketchikan hills\nIbiza, Valencia, Marseille, Genoa, Civitavecchia\nLivorno, Cannes (Cote D'azur), Barcelona, Ibiza, Cagliari (Sardinia)\nBarcelona, La Goulette Tunisia, Palermo, Naples, Livorno\nGenoa, Naples, Palermo, Valletta Malta, Barcelona\nSantorini, Naples, Civitavecchia, Mykonos^Santorini, Mykonos^Santorini\nLa Spezia, Civitavecchia, Palma De Mallorca, Barcelona, Marseille\nKatakolon (Olympia), Cefalonia/Argostoli, Corfu, Bari, Santorini^Santorini^Santorini\nCannes (Cote D'azur), Barcelona, Ibiza, Cagliari (Sardinia), Civitavecchia\nLa Goulette Tunisia, Palermo, Naples, Livorno, Marseille\nNaples, Palermo, Valletta Malta, Barcelona, Marseille\nBarcelona, Ibiza, Cagliari (Sardinia), Civitavecchia, Livorno\nPalermo, Valletta Malta, Barcelona, Marseille, Genoa\nPalma De Mallorca, Barcelona, Marseille, Genoa, La Spezia\nMarseille, Genoa, Civitavecchia, Palermo, Ibiza\nIbiza, Cagliari (Sardinia), Civitavecchia, Livorno, Cannes (Cote D'azur)\nCivitavecchia, Mykonos, Marmaris, Santorini^Santorini, Mykonos^Santorini\nValletta Malta, Barcelona, Marseille, Genoa, Naples\nGenoa, Civitavecchia, Palermo, Ibiza, Valencia\nVenice - Marghera, Kotor, Mykonos, Syros^Mykonos\nSplit, Venice - Marghera, Dubrovnik, Corfu, Kotor^^Dubrovnik\nNaples, Livorno, Marseille, Barcelona, La Goulette Tunisia\nMykonos, Marmaris, Santorini, Naples^Santorini, Mykonos^Santorini\nBarcelona, Marseille, Genoa, Naples, Palermo\nBarcelona, Marseille, Genoa, La Spezia, Civitavecchia\nSantorini, Piraeus (Athens), Katakolon (Olympia), Cefalonia/Argostoli, Corfu^Santorini^Santorini\nCivitavecchia, Palermo, Ibiza, Valencia, Marseille\nKotor, Mykonos, Syros, Ancona^Mykonos\nVenice - Marghera, Dubrovnik, Corfu, Kotor, Brindisi (Lecce)^^Dubrovnik\nLivorno, Marseille, Barcelona, La Goulette Tunisia, Palermo\nCopenhagen, Hellesylt, Molde, Flaam\nMarseille, Genoa, La Spezia, Civitavecchia, Palma De Mallorca\nPalermo, Ibiza, Valencia, Marseille, Genoa\nDubrovnik, Corfu, Kotor, Brindisi (Lecce), Split^^Dubrovnik\nCivitavecchia, Livorno, Cannes (Cote D'azur), Barcelona, Ibiza\nMarseille, Barcelona, La Goulette Tunisia, Palermo, Naples\nMarseille, Genoa, Naples, Palermo, Valletta Malta\nGenoa, La Spezia, Civitavecchia, Palma De Mallorca, Barcelona\nHellesylt, Molde, Flaam, Kiel\nGijon, La Rochelle, Bilbao, Cherbourg (Mt St Michel)\nWarnemunde (Berlin), Sandnes, Bergen, Kristiansand, Oslo\nSandnes, Bergen, Kristiansand, Oslo, Copenhagen\nTallin Estonia, Copenhagen, Warnemunde (Berlin), Helsinki Finland\nBrest, Lisbon (Cascais) Portugal, Vigo (Santiago De Compostela), Cherbourg (Mt St Michel)\nLa Goulette (Tunis), Palermo, Civitavecchia, Savona, Marseille\nSalerno, Messina, La Seyne(Sttropez), Genoa, La Spezia\nCivitavecchia (Rome), Savona (Italy), Marseille (France), Barcelona (Spain), Balearic Sea scenic, La Goulette (Tunisia)\nSavona, Marseille, Barcelona, Cagliari, Naples\nSavona, Marseille, Barcelona, La Goulette (Tunis), Palermo\nMarseille, Barcelona, Cagliari, Naples, Civitavecchia\nIstanbul, Kavala, Volos (Meteora), Santorini, Heraklion (Crete)^Santorini^Santorini\nMarseille, Barcelona, La Goulette (Tunis), Palermo, Civitavecchia\nGenoa, Olbia (Costa Smeralda), Valencia, Ibiza, Palma De Mallorca\nBarcelona, Cagliari, Naples, Civitavecchia, Savona\nBarcelona, La Goulette (Tunis), Palermo, Civitavecchia, Savona\nLa Spezia, Civitavecchia, Salerno, Messina, La Seyne(Sttropez)\nCagliari, Naples, Civitavecchia, Savona, Marseille\nKavala, Volos (Meteora), Santorini, Heraklion (Crete), Piraeus (Athens)^Santorini^Santorini\nSalerno, Messina, La Seyne(Sttropez), Genoa, Olbia (Costa Smeralda)\nAlicante, Malaga, Leixes (Porto), La Coruna (Sant Compostela), Le Havre, Zeebrugge (Bruges)\nSantorini, Heraklion (Crete), Zakynthos, Kotor, Dubrovnik, Split^Santorini^Santorini, Dubrovnik\nIbiza, Palma De Mallorca, La Seyne(Sttropez), Genoa, Olbia (Costa Smeralda)\nValletta, Catania, Taranto, Argostoli (Kefalonia), Mykonos^Mykonos\nJuneau, Skagway, Sitka, Icy Strait Point, Ketchikan, Victoria^^Juneau/Ketchikan hills\nCannes, Portofino (Santa Margherita), Ajaccio, Corsica, Ibiza\nKetchikan, Sitka, Victoria^^Juneau/Ketchikan hills\nSantorini, Rhodes, Bodrum, Mykonos^Santorini, Mykonos^Santorini\nNagasaki, Busan, South Korea, Sakaiminato, Aomori\nAarhus, Kiel (Hamburg), Bornholm, Klaipeda, Riga, Tallinn\nTallinn, Stockholm, Klaipeda, Bornholm, Kiel (Hamburg)\nToba, Kochi, Jeju (Seogwipo), South Korea, Yatsushiro\nG\n3,0,0,10,0,-1,0,0,5:0501.772.1337\n5,0,1,8,1,-1,1,1,2:0501.859.1509\n5,0,2,9,1,-1,2,1,2:0502.1114.1814\n5,0,1,7,1,-1,3,1,1:0509.809.1459 0516.819.1469 0523.969.1709 0530.1029.1769 0606.1079.1819 0613.1079.1819 0620.1079.1819 0627.1139.1879 0704.1139.1879 0711.1139.1879 0718.1139.1879 0725.1139.1879\n5,0,2,7,1,-1,3,1,1:0511.829.1389 0518.839.1399 0525.989.1639 0601.1049.1699 0608.1099.1749 0615.1099.1749 0622.1099.1749 0629.1160.1810 0706.1161.1811 0713.1161.1811 0720.1161.1811 0727.1161.1811\n3,0,0,9,0,-1,4,0,5:0515.679.1204 0605.692.1217 0711.763.1302\n5,0,3,10,2,-1,5,1,4:0515.1128.1668 0529.1138.1808 0612.1338.2008 0626.1339.2009 0710.1400.2070 0724.1380.2050\n3,0,4,8,3,-1,4,0,4:0520.731.1023 0624.795.1114 0728.731.1023\n0,0,5,8,4,-1,6,2,3:0520.733.1213 0603.863.1343 0617.913.1503 0701.914.1504 0715.914.1504 0729.850.1440\n3,0,0,9,0,-1,7,3,4:0524.804.1349\n3,0,4,10,3,-1,8,0,5:0614.902.1298\n6,0,6,7,5,-1,9,4,3:0625.1328.1628 0709.1248.1548 0723.1248.1548\n3,0,4,9,3,-1,10,0,4:0711.819.1221\n5,1,7,9,6,-1,11,1,3:0504.1249.2124\n5,1,8,9,6,1,12,1,4:0505.1299.2324\n5,1,9,7,6,7,13,1,3:0506.769.1454 0520.929.1804 0603.899.2104 0617.1239.2614 0701.1379.2694 0715.1229.2694\n5,1,10,7,1,-1,14,1,2:0506.1325.1859 0513.1375.1899\n1,1,11,7,8,9,15,5,0:0507.1099.1749 0528.1089.1789 0618.1189.1789 0709.1139.1689 0730.1239.1839\n2,1,12,9,10,-1,16,6,2:0507.1344.2399\n5,1,13,7,6,7,13,1,3:0510.749.1449 0524.749.1649 0607.1149.1789 0621.1049.1849 0705.1149.1849 0719.1129.1949\n5,1,14,10,2,-1,17,1,5:0510.1299.1799 0520.1299.1799 0609.1299.2449 0619.1399.2179 0629.1399.2479\n5,1,7,7,6,7,13,1,3:0513.759.1544 0527.819.1604 0610.809.2454 0624.879.2504 0708.929.2494 0722.979.2254\n5,1,9,7,11,6,18,1,3:0513.829.1604 0527.929.2104 0610.1079.2754 0624.1179.3004 0708.1159.2884\n1,1,11,7,12,13,19,7,1:0514.1119.1869 0604.1179.1879 0625.1179.1879 0716.1129.1779\n5,1,8,7,1,-1,20,1,2:0514.1174.1799 0521.1224.1819 0528.1274.1999 0604.1375.2300 0611.1375.2300 0730.1394.2449\n5,1,15,7,6,-1,21,1,3:0516.1174.2099 0523.1224.2149 0530.999.1649 0606.1174.1949 0613.1074.1749 0620.1224.2049 0627.1124.1799 0704.1274.2249 0711.1124.1999 0718.1274.2299 0725.1124.1999\n5,1,13,7,11,6,22,1,3:0517.779.1699 0531.979.1899 0614.1099.2199 0628.1099.2149 0712.1099.2349 0726.1149.2449\n5,1,16,7,6,7,13,1,3:0517.1104.1848 0531.1074.1649 0614.1149.1849 0628.1249.1999 0712.1299.2149 0726.1099.1999\n5,1,7,7,11,6,22,1,3:0520.729.1794 0603.859.2024 0617.849.2664 0701.999.2804 0715.899.3204 0729.979.2944\n1,1,17,7,14,-1,23,7,2:0520.1305.1625 0527.1328.1528\n1,1,11,7,15,8,24,7,2:0521.1089.1789 0611.1139.1839 0702.1099.1799 0723.1099.1799\n5,1,16,7,11,6,22,1,3:0524.1099.2049 0607.1199.2499 0621.1349.2699 0705.1349.2649 0719.1349.2899\n2,1,18,7,10,-1,25,6,2:0527.1159.1459 0723.1119.1819\n5,2,19,7,1,-1,26,1,2:0505.811.1407 0512.830.1512 0519.820.1502 0526.869.1645 0602.923.1878 0609.970.1927 0616.969.1946 0623.1007.1985 0630.997.2014 0707.1007.2024 0714.997.2014 0721.1007.2024 0728.988.2004\n1,2,20,8,8,13,27,8,2:0505.1088.1898\n1,2,21,7,12,16,28,9,1:0506.905.1211\n1,2,22,8,8,-1,29,8,1:0506.1166.1795 0618.1245.1924\n7,2,23,7,4,6,30,10,2:0507.620.1002\n1,2,24,7,12,-1,31,9,2:0507.1197.1563 0514.1197.1455 0521.1324.1613 0604.1364.1591 0611.1364.1591\n1,2,25,7,17,-1,32,11,2:0507.1399.1869\n5,2,26,7,1,-1,33,1,2:0508.939.1386 0515.996.1395 0522.1063.1595 0529.1255.1847 0605.1313.1857 0612.1391.1905 0731.1352.1963\n5,2,27,8,6,18,34,1,1:0511.836.1161\n1,2,21,7,16,-1,35,9,2:0513.905.1283 0520.949.1258 0527.936.1270 0603.959.1310 0610.965.1315 0617.1010.1377 0624.965.1315 0701.924.1342 0708.966.1316 0715.974.1342 0722.979.1346 0729.974.1342\n1,2,20,7,15,-1,36,9,1:0513.907.1656 0520.899.1609 0610.881.1754 0617.953.1702 0624.951.1831 0701.992.1812 0708.951.1831 0715.1023.1842 0722.1031.1911 0729.911.1731\n5,2,23,7,6,-1,37,1,0:0514.813.1333 0521.796.1530 0528.886.1556 0604.909.1869 0611.847.1843 0618.908.1878 0625.939.1962 0702.945.1989 0709.946.1906 0716.972.2060 0723.922.1832 0730.1020.1960\n1,2,28,7,14,-1,38,12,2:0514.896.1309 0521.1120.1658 0528.936.1400 0612.1191.1871 0709.993.1492 0716.1264.1993 0723.1241.1941 0730.1251.1980\n1,2,22,7,8,-1,39,8,1:0514.1034.1583 0521.1034.1583 0528.1054.1604 0604.1104.1694 0611.1114.1704\n5,2,27,7,18,6,40,1,1:0519.944.1377 0602.1042.1655 0616.1089.1882 0630.1092.1821 0714.1138.1972 0728.1041.1819\n1,2,29,7,19,8,41,13,2:0519.952.1421 0616.997.1533 0721.978.1498\n5,2,27,7,6,18,42,1,1:0526.915.1482 0609.941.1617 0623.981.1709 0707.1031.1800 0721.1021.1708\n1,2,29,7,8,13,43,8,2:0526.1073.1603\n1,2,20,7,15,-1,44,9,2:0527.871.1724 0603.841.1591\n1,2,29,7,15,8,45,8,2:0602.1117.1606 0707.1192.1725\n1,2,28,8,14,-1,46,12,3:0604.1326.2066 0628.1366.2145\n1,2,29,7,8,19,47,8,2:0609.983.1493 0714.980.1579\n1,2,29,7,8,16,48,9,2:0623.1138.1738 0728.1113.1610\n1,2,22,7,8,13,49,8,2:0626.1164.1865 0717.1145.1745\n1,2,29,7,16,13,50,8,1:0630.1236.1699\n1,2,22,7,15,20,51,8,1:0703.1187.1806 0724.1218.1900\n1,2,22,7,12,8,52,8,1:0710.1054.1673 0731.1017.1626\n5,3,30,7,6,-1,53,1,2:0506.954.1704 0513.999.1799 0520.1049.1929 0527.1094.1994 0603.1139.2089 0610.1244.2094 0617.1239.2139 0624.1239.2139 0701.1229.2129 0708.1279.2129 0715.1284.2134 0722.1194.2144 0729.1184.2084\n5,3,31,7,1,-1,54,1,1:0506.1229.1979 0513.1274.2034 0520.1329.2039\n5,3,32,7,6,11,55,1,1:0507.889.1989 0521.1074.2254 0604.1154.2484 0618.1219.2689 0702.1224.2694 0716.1224.2694 0730.1224.2554\n5,3,33,7,1,-1,56,1,2:0507.1134.1534 0514.1184.1584 0521.1164.1664 0528.1214.1864 0730.1319.2309\n1,3,34,7,21,-1,57,12,2:0507.1394.1704\n5,3,35,7,6,-1,53,1,2:0510.979. 0517.994. 0524.984. 0531.984. 0607.1009. 0614.1069. 0621.1069. 0628.1069. 0705.1074. 0712.1074. 0719.1079. 0726.1079.\n1,3,36,7,22,-1,58,14,2:0513.1269.1689 0603.1339.1809 0715.1369.1849\n5,3,37,7,6,11,55,1,1:0514.894. 0528.944. 0611.1164. 0625.1159.2589 0709.1234.2704 0723.1229.\n5,3,32,7,11,6,59,1,1:0514.934.1984 0528.1159.2459 0611.1159.2689 0625.1229. 0709.1229.2699 0723.1229.2669\n5,3,37,7,11,6,59,1,1:0521.899. 0604.1094. 0618.1169. 0702.1239. 0716.1244. 0730.1239.\n1,3,36,7,23,22,60,12,2:0527.1349.1659\n1,3,38,7,15,-1,61,5,2:0604.1334.1909\n1,3,38,7,15,9,62,5,1:0611.1324.1819 0702.1324.1819 0723.1324.1819\n1,3,38,7,12,8,63,5,2:0618.1309.1804 0709.1309.1804 0730.1309.1804\n1,3,38,7,8,25,64,5,2:0625.1314.1874 0716.1309.1869\n1,4,39,8,14,9,65,7,4:0518.1379.1709\n1,4,40,7,14,-1,66,7,2:0528.1339.1789 0611.1349.1799 0625.1339.1789 0709.1339.1789 0723.1329.1779\n1,4,41,7,27,14,67,15,6:0612.1399.2129\n1,4,39,7,12,28,68,7,2:0630.1339.1659\n1,4,39,7,29,9,69,7,1:0707.1119.1339\n1,4,39,7,12,-1,70,16,2:0714.1399.1579\n1,4,39,7,29,8,71,5,2:0728.1379.1659\n4,5,42,8,30,6,72,17,5:0504.956.1858\n5,5,43,7,6,18,73,1,0:0505.1119.1534 0519.1351.1746 0602.1272.1843 0616.1372.2018\n6,5,44,7,31,-1,74,4,3:0507.1049.1251 0514.1260.2101 0521.1294.1846 0528.1340.2146\n5,5,42,7,6,1,75,1,2:0512.1065.1623\n5,5,43,7,18,6,40,1,0:0512.1328.1738\n5,5,45,7,6,-1,76,1,0:0514.876.1826 0521.1071.1971 0528.910.1810 0604.1016.2056 0611.955.1995 0618.1006.2046 0625.1045.2085 0702.1051.2091 0709.1090.2130 0716.1296.2286 0723.1190.2330 0730.1096.2136\n5,5,42,7,1,-1,77,1,2:0519.1228.1879 0526.1228.1879 0602.1367.2204\n1,5,46,7,15,-1,78,9,2:0521.1294.2200 0528.1149.1998 0604.1148.2098 0611.1098.2049 0618.1099.2049 0625.1074.2049 0702.1073.2048 0709.1174.2049 0716.1374.2263\n1,5,44,7,23,-1,79,7,2:0701.1274.2149 0708.1326.2097 0715.1274.2097 0722.1274.2044 0729.1274.2044\n1,5,46,8,15,-1,80,9,2:0723.1374.2816\n6,6,47,7,32,-1,81,4,3:0504.809.1219 0511.805.1339 0518.809.1369 0525.829.1389 0601.829.1399 0608.849.1419 0615.859.1469 0622.879.1539 0629.909.1539 0706.889.1509 0713.879.1509 0720.879.1459 0727.879.1459\n5,6,48,7,1,-1,82,1,2:0506.1019.1539 0513.1039.1639 0520.1059.1709 0527.1139.1839 0603.1269.2059 0610.1269.2089 0617.1269.2089 0624.1289.2109 0701.1319.2139 0708.1319.2159 0715.1339.2139 0722.1319.2109 0729.1269.2089\n6,6,49,7,27,-1,74,4,3:0506.1229.1634 0513.1274.1679 0520.1239.1664 0527.1346.1796 0603.1364.1814 0610.1391.1904\n6,6,50,7,33,-1,74,4,3:0507.879.1079 0514.879.1149 0521.849.1149 0528.879.1179 0604.949.1299 0611.979.1329 0618.979.1399 0625.999.1399 0702.1049.1449 0709.1079.1429 0716.999.1429 0723.979.1399 0730.949.1379\n5,6,51,7,1,-1,83,1,1:0507.1149.1719 0514.1149.1769 0521.1199.1869 0528.1259.2059 0604.1399.2459\n1,6,52,7,15,34,84,5,1:0507.1389.2434 0521.1389.2359 0604.1359.2339 0618.1359.2434 0702.1389.2384 0716.1389.2384 0730.1389.2384\n5,6,53,7,6,11,85,1,1:0508.769.1589 0522.779.1779 0605.819.2019 0619.939.2209 0703.969.2389 0717.939.2309 0731.839.2259\n1,6,54,7,8,-1,86,8,1:0514.1299.1929 0521.1319.1949 0528.1309.1939 0604.1364.1994 0611.1389.2154\n1,6,52,7,16,35,87,5,1:0514.1399.2509 0528.1399.2394\n5,6,53,7,11,6,88,1,0:0515.749.1719 0529.769.1859 0612.939.2169 0626.989.2309 0710.1019.2399 0724.969.2309\n5,6,55,7,1,-1,89,1,1:0616.1249.1949 0623.1169.1949 0630.1169.1949 0707.1169.1999 0714.1199.1999 0721.1219.1949 0728.1199.1949\n5,7,56,7,1,-1,90,1,2:0501.798.1109 0508.808.1119 0515.818.1129 0522.858.1169 0529.918.1448 0605.988.1518 0612.988.1518 0619.998.1528 0626.1008.1538 0703.998.1528 0710.1008.1538 0717.1018.1548 0724.988.1518 0731.998.1528\n1,7,57,7,36,-1,91,8,1:0501.810.1190 0508.860.1240 0515.860.1240 0522.860.1240 0529.880.1260 0605.940.1320 0612.1030.1410 0619.1040.1420 0626.1060.1440 0703.1100.1480 0710.1130.1510 0717.1150.1530 0724.1160.1540 0731.1260.1640\n1,7,58,7,12,-1,92,8,1:0501.1029.1139 0508.1079.1189 0515.1079.1209 0522.1079.1209 0529.1069.1279 0605.1129.1319 0612.1219.1409 0619.1229.1419 0626.1259.1449 0703.1289.1479 0710.1329.1519 0717.1349.1539 0724.1359.1549\n1,7,59,7,37,-1,93,8,1:0501.1090.1420 0508.1090.1420 0515.1090.1420 0522.1110.1440 0529.1110.1440 0605.1110.1440 0612.1270.1600 0619.1280.1610 0626.1300.1630 0703.1340.1670 0710.1370.1700 0717.1400.1730\n1,7,60,7,37,-1,94,8,1:0501.1130.1410 0508.1180.1460 0515.1180.1460 0522.1180.1460 0529.1200.1480 0605.1260.1540 0612.1360.1640 0619.1370.1650 0626.1390.1670\n1,7,61,7,38,-1,95,9,2:0501.1149.1419 0508.1149.1419 0515.1159.1429 0522.1149.1419 0529.1229.1499 0605.1229.1499 0612.1199.1469 0619.1209.1479 0626.1249.1519 0703.1309.1579 0710.1319.1589 0717.1319.1589 0724.1329.1599\n1,7,62,7,39,-1,96,8,1:0501.1232.1482 0508.1282.1532 0515.1282.1532 0522.1282.1532 0529.1322.1742 0605.1322.1742\n1,7,63,7,15,-1,97,9,1:0502.867.1127 0509.890.1140 0516.900.1150 0523.910.1160 0530.1010.1260 0606.980.1230 0613.980.1230 0620.1020.1270 0627.1050.1300 0704.1100.1350 0711.1120.1370 0718.1120.1370 0725.1150.1400\n1,7,58,7,40,-1,98,8,1:0502.1017.1217 0509.1057.1267 0516.1057.1267 0523.1057.1267 0530.1147.1357 0606.1237.1447 0613.1237.1447 0620.1247.1457 0627.1277.1487 0704.1307.1517 0711.1347.1557 0718.1367.1577 0725.1377.1587\n1,7,59,7,8,-1,99,8,1:0502.1136.1276 0509.1136.1276 0516.1136.1276 0523.1156.1296 0530.1116.1446 0606.1176.1506 0613.1276.1606 0620.1286.1616 0627.1306.1636 0704.1346.1676 0711.1376.1706\n1,7,60,7,39,-1,100,8,1:0502.1180.1380 0509.1230.1430 0516.1230.1430 0523.1230.1430 0530.1270.1550 0606.1370.1650 0613.1370.1650 0620.1380.1660 0627.1400.1680\n1,7,58,7,41,-1,101,8,1:0503.1022.1232 0510.1072.1282 0517.1072.1282 0524.1072.1282 0531.1162.1372 0607.1252.1462 0614.1252.1462 0621.1262.1472 0628.1292.1502 0705.1322.1532 0712.1362.1572 0719.1382.1592 0726.1392.1602\n1,7,60,7,42,-1,102,8,1:0503.1170.1370 0510.1220.1420 0517.1220.1420 0524.1220.1420 0531.1260.1540 0607.1360.1640 0614.1360.1640 0621.1370.1650 0628.1390.1670\n1,7,62,7,12,-1,103,8,1:0503.1264.1514 0510.1264.1514 0517.1264.1514 0524.1224.1644 0531.1304.1724\n1,7,57,7,43,-1,104,8,1:0504.863.1243 0511.863.1243 0518.863.1243 0525.883.1263 0601.943.1323 0608.1033.1413 0615.1043.1423 0622.1063.1443 0629.1103.1483 0706.1133.1513 0713.1153.1533 0720.1163.1543 0727.1263.1643\n1,7,58,7,8,-1,105,8,1:0504.1036.1166 0511.1086.1196 0518.1086.1196 0525.1086.1196 0601.1136.1326 0608.1226.1416 0615.1226.1416 0622.1236.1446 0629.1266.1456 0706.1296.1486 0713.1336.1546 0720.1356.1546 0727.1366.1576\n1,7,61,7,42,-1,106,9,2:0504.1150.1420 0511.1160.1430 0518.1150.1420 0525.1150.1420 0601.1230.1500 0608.1200.1470 0615.1210.1480 0622.1250.1520 0629.1310.1580 0706.1320.1590 0713.1320.1590 0720.1330.1600\n1,7,60,7,36,-1,107,8,1:0504.1180.1460 0511.1180.1460 0518.1180.1460 0525.1180.1460 0601.1260.1540 0608.1360.1640 0615.1370.1650 0622.1390.1670\n1,7,57,7,37,-1,108,8,1:0505.860.1240 0512.860.1240 0519.860.1240 0526.880.1260 0602.940.1320 0609.1030.1410 0616.1040.1420 0623.1060.1440 0630.1100.1480 0707.1130.1510 0714.1150.1530 0721.1160.1540 0728.1260.1640\n1,7,64,7,44,-1,109,9,2:0505.939.1599 0512.949.1609 0519.939.1599 0526.959.1619 0602.1019.1679 0609.989.1649 0616.999.1659 0623.1056.1716 0630.1069.1729 0707.1119.1779 0714.1119.1779 0721.1109.1769 0728.1199.1859\n1,7,65,7,45,-1,110,9,1:0505.1040.1700 0512.1050.1710 0519.1040.1700 0526.1060.1720 0602.1120.1780 0609.1090.1750 0616.1100.1760 0623.1140.1800 0630.1200.1860 0707.1210.1870 0714.1210.1870 0721.1210.1870 0728.1290.1950\n1,7,59,7,36,-1,111,8,1:0505.1090.1420 0512.1090.1420 0519.1110.1440 0526.1110.1440 0602.1110.1520 0609.1170.1500 0616.1270.1600 0623.1280.1610 0630.1300.1630 0707.1340.1670 0714.1370.1700 0721.1400.1730\n1,7,61,7,12,-1,112,9,2:0505.1149.1419 0512.1159.1429 0519.1149.1419 0526.1169.1439 0602.1229.1499 0609.1199.1469 0616.1209.1479 0623.1249.1519 0630.1309.1579 0707.1319.1589 0714.1319.1589 0721.1329.1599\n1,7,60,7,46,-1,113,8,1:0505.1186.1466 0512.1186.1466 0519.1186.1466 0526.1206.1486 0602.1276.1546 0609.1366.1646 0616.1376.1656 0623.1396.1676\n1,7,62,7,47,-1,114,8,1:0505.1326.1636 0512.1326.1636 0519.1326.1636 0526.1346.1656\n1,7,63,7,48,-1,115,9,1:0506.909.1159 0513.919.1169 0520.929.1179 0527.979.1229 0603.1029.1279 0610.999.1249 0617.1039.1289 0624.1069.1319 0701.1119.1369 0708.1139.1389 0715.1139.1389 0722.1169.1419 0729.1249.1499\n1,7,57,7,39,-1,116,8,1:0506.910.1110 0513.910.1110 0520.910.1110 0527.890.1270 0603.950.1330 0610.1040.1420 0617.1050.1430 0624.1070.1450 0701.1110.1490 0708.1140.1520 0715.1160.1540 0722.1170.1550 0729.1270.1650\n1,7,64,7,29,-1,117,9,2:0506.965.1625 0513.975.1635 0520.965.1625 0527.985.1645 0603.1045.1705 0610.1015.1675 0617.1025.1685 0624.1082.1742 0701.1125.1785 0708.1145.1805 0715.1145.1805 0722.1135.1795 0729.1225.1885\n1,7,65,7,49,-1,118,9,1:0506.1039.1699 0513.1049.1709 0520.1039.1699 0527.1059.1719 0603.1119.1779 0610.1089.1749 0617.1099.1759 0624.1139.1799 0701.1199.1859 0708.1209.1869 0715.1209.1869 0722.1209.1869 0729.1289.1949\n1,7,59,7,42,-1,119,8,1:0506.1130.1270 0513.1130.1270 0520.1150.1290 0527.1110.1440 0603.1110.1440 0610.1270.1600 0617.1280.1610 0624.1300.1630 0701.1340.1670 0708.1370.1700 0715.1400.1730\n1,7,66,7,50,-1,120,12,2:0506.1210.1480 0513.1340.1610 0520.1280.1550 0527.1280.1900 0603.1370.1990 0610.1360.1980 0617.1370.1990\n1,7,62,7,8,-1,121,8,1:0506.1266.1506 0513.1266.1506 0520.1366.1506 0527.1346.1656 0603.1306.1716 0610.1366.1756\n1,7,57,7,12,-1,122,8,1:0507.900.1100 0514.900.1100 0521.900.1100 0528.880.1260 0604.940.1320 0611.1030.1410 0618.1040.1420 0625.1060.1440 0702.1100.1480 0709.1130.1510 0716.1150.1530 0723.1160.1540 0730.1260.1640\n1,7,65,7,29,-1,123,9,1:0507.1040.1700 0514.1050.1710 0521.1040.1700 0528.1060.1720 0604.1120.1780 0611.1090.1750 0618.1100.1760 0625.1140.1800 0702.1200.1860 0709.1210.1870 0716.1210.1870 0723.1210.1870 0730.1290.1950\n1,7,58,7,51,-1,124,8,1:0507.1044.1254 0514.1044.1254 0521.1044.1254 0528.1074.1284 0604.1134.1344 0611.1224.1434 0618.1234.1444 0625.1264.1474 0702.1294.1504 0709.1334.1544 0716.1354.1564 0723.1364.1574\n1,7,59,7,40,-1,125,8,1:0507.1107.1437 0514.1107.1437 0521.1127.1457 0528.1127.1457 0604.1127.1457 0611.1287.1617 0618.1297.1627 0625.1317.1647 0702.1357.1687 0709.1387.1717\n1,7,60,7,8,-1,126,8,1:0507.1226.1426 0514.1226.1426 0521.1226.1426 0528.1206.1486 0604.1266.1546 0611.1366.1646 0618.1376.1656 0625.1396.1676\n1,7,62,7,37,-1,127,8,1:0507.1226.1646 0514.1226.1646 0521.1226.1646 0528.1246.1666 0604.1306.1726\n1,7,66,7,17,-1,128,12,2:0507.1295.1495 0521.1365.1565 0528.1365.1915\n1,7,67,7,14,-1,129,12,2:0520.1152.1312 0527.1269.1689 0603.1169.1529 0610.1219.1579 0617.1289.1709 0701.1109.1469 0715.1349.1769\n1,7,68,7,17,-1,130,12,1:0527.1145.1545 0603.1235.1605 0610.1285.1685 0617.1345.1745 0624.1285.1685 0701.1395.1795 0708.1345.1745\n1,7,68,7,52,-1,131,12,1:0528.1142.1542 0604.1282.1682 0611.1282.1682 0618.1342.1742 0625.1282.1682 0702.1392.1792 0709.1342.1742\n1,7,68,7,53,-1,132,12,2:0607.1243.1643\n1,7,67,7,14,-1,133,13,2:0624.1219.1579 0708.1252.1612\n1,8,69,7,8,-1,134,16,1:0501.987.1237 0508.987.1237 0515.1027.1287 0522.1027.1287 0529.1233.1503 0605.1273.1543 0612.1273.1543 0619.1293.1593 0626.1333.1643 0703.1333.1643 0710.1333.1643 0717.1363.1673\n1,8,70,7,12,-1,135,8,1:0502.1084.1334 0509.1084.1334\n1,8,69,7,36,-1,136,8,0:0504.1003.1253 0511.1043.1303 0518.1043.1303\n1,8,71,7,12,-1,137,8,1:0504.1174.1424 0511.1224.1474 0518.1224.1474\n1,8,69,7,12,-1,138,8,1:0505.1004.1254 0512.1044.1304 0519.1044.1304 0526.1250.1520 0602.1290.1560 0609.1290.1560 0616.1310.1610 0623.1350.1660 0630.1350.1660 0707.1350.1660 0714.1380.1690\n1,8,71,7,54,-1,139,5,1:0505.1172.1422 0512.1222.1472 0519.1222.1472\n1,8,72,7,15,-1,140,18,1:0505.1299.1649 0512.1349.1699 0519.1349.1699\n1,8,69,7,54,-1,141,5,1:0506.1002.1252 0513.1042.1302 0520.1042.1302 0527.1249.1519 0603.1289.1559 0610.1289.1559 0617.1309.1609 0624.1349.1659 0701.1349.1659 0708.1349.1659 0715.1379.1689\n1,8,70,7,55,-1,142,19,1:0506.1085.1335\n1,8,71,7,37,-1,143,8,1:0506.1180.1430 0513.1230.1480 0520.1230.1480\n1,8,69,7,37,-1,144,8,1:0507.1010.1260 0514.1050.1310 0521.1050.1310 0528.1257.1527 0604.1297.1567 0611.1297.1567 0618.1317.1617 0625.1357.1667 0702.1357.1667 0709.1357.1667 0716.1387.1697\n1,8,70,7,39,-1,145,7,1:0507.1082.1332 0514.1132.1382 0521.1104.1374 0528.1354.1674\n1,8,71,7,8,-1,146,16,1:0507.1156.1406 0514.1206.1456 0521.1206.1456\n1,8,72,7,56,-1,147,9,1:0507.1330.1680 0514.1380.1730 0521.1380.1730\n1,8,70,7,55,-1,142,20,1:0513.1135.1385\n1,8,70,8,12,43,148,16,2:0516.1312.1592\n1,8,73,10,8,57,149,16,3:0518.1367.2007\n1,8,70,7,55,-1,142,5,1:0520.1256.1576 0527.1356.1676\n1,8,74,7,15,58,150,18,0:0520.1395.1675\n1,8,70,7,43,-1,151,7,1:0524.1259.1579 0531.1359.1679\n1,8,75,7,15,-1,152,9,1:0712.1140.1460\n5,9,76,10,6,1,153,1,2:0501.1290.1890\n1,9,77,7,8,-1,154,21,1:0507.1393.1813\n5,9,76,7,1,-1,155,1,2:0511.903.1323 0518.1295.1645 0525.1330.1680 0601.1113.1533 0608.1400.1750 0615.1400.1750 0622.1400.1750\n1,9,77,7,8,-1,154,8,1:0514.1323.1813\n1,9,77,7,8,-1,154,22,1:0521.1393.1813\n1,9,78,7,15,-1,156,9,1:0528.1393.1883\n1,9,77,7,8,-1,154,23,1:0528.1393.1813\n1,9,77,7,8,-1,154,24,1:0702.1323.1813\n2,1,12,8,10,-1,157,6,3:0604.1139.1549\n1,1,79,7,17,59,158,25,0:0623.1319.1619\n1,1,79,7,59,17,159,25,0:0630.1251.1651\n2,1,18,8,10,-1,157,6,3:0715.1169.1719\n2,1,12,7,10,-1,160,6,2:0720.929.1309";
+const L = DATA.split("\n");
+const get = p => L.find(l => l.startsWith(p)).slice(2).split("|");
+const lines = get("L="), ships = get("S="), froms = get("F="), dests = get("D=");
+const startP = L.indexOf("P"), startG = L.indexOf("G");
+const PORTS = L.slice(startP + 1, startG);
+const REG = ["Mexican Riviera & Baja","Europe","Asia & Japan","South Pacific from Australia","Hawaii","Alaska","Bermuda, Canada & New England","Other West Coast"];
+const ICONS = ["🌮","🏛️","🗾","🌺","🌋","🏔️","🌊","⚓"];
+const TINTS = ["#fcebd9","#eeebf8","#fbe7eb","#e1f2e9","#fff0d6","#e4eef8","#dff2f2","#e8eef1"];
+const MON = ["","Jan","Feb","Mar","Apr","May","Jun","Jul"];
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const fmt = md => MON[+md.slice(0,2)] + " " + +md.slice(2);
+const money = n => "$" + n.toLocaleString("en-US");
+const rank = l => l === 0 ? 0 : l === 1 ? 1 : 2;
+const sailings = [];
+for (const g of L.slice(startG + 1)) {
+  if (!g) continue;
+  const [h, dates] = g.split(":");
+  const [reg,line,ship,n,from,ends,pi,d,sea] = h.split(",").map(Number);
+  for (const t of dates.trim().split(/\s+/)) {
+    const [md,ins,bal] = t.split(".");
+    const dest = dests[d];
+    const url = dest.startsWith("G:") ? "https://gangwaze.com/cruise-lines/" + dest.slice(2)
+      : "https://sailings.directlinecruises.com/cruise/" + slug(ships[ship]) + "/2028-" + md.slice(0,2) + "-" + md.slice(2) + "/" + n + "-night-" + dest + "/";
+    sailings.push({reg,line,ship,n,from,ends,pi,sea,md,inside:+ins,bal:bal ? +bal : null,url});
+  }
+}
+sailings.sort((a,b) => rank(a.line)-rank(b.line) || a.md.localeCompare(b.md) || a.ship-b.ship);
+const link = s => '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(ships[s.ship]) + '</a>';
+const picks = [
+["Carnival Panorama","0520","8 nights from Los Angeles, $733 inside. Mexican Riviera: Puerto Vallarta, Mazatlán, La Paz and Cabo. Short flight from Knoxville and 3 sea days. Cabo is a tender port."],
+["Carnival Splendor","0515","9 nights from Sydney, $679 inside, the cheapest on this list, with 5 sea days. The flight is long, so plan rest-night stops the way the June 25 trip was split."],
+["Carnival Encounter","0520","8 nights from Brisbane, $731 inside, South Pacific islands including Mystery Island, which is a tender port."],
+["Carnival Splendor","0605","9 nights from Sydney, $692 inside, 5 sea days, South Pacific islands."],
+["Celebrity Edge","0504","8 nights, Honolulu to Vancouver, $956 inside, 5 sea days. It starts in Hawaii, so the flight out is to Honolulu."]
+];
+document.getElementById("picks").innerHTML = picks.map(([ship,md,why]) => {
+  const s = sailings.find(x => ships[x.ship] === ship && x.md === md);
+  return '<article class="pick"><div class="pick-top"><span><span aria-hidden="true">' + ICONS[s.reg] + '</span> ' + fmt(md) + '</span><span class="price">' + money(s.inside) + ' <small>inside</small></span></div><h3>' + link(s) + '</h3><p>' + esc(why) + '</p></article>';
+}).join("");
+
+const state = {long:false,cheap:false,who:"All"};
+const ok = s => (!state.long || s.n >= 8) && (!state.cheap || s.inside <= 1000) && (state.who === "All" || lines[s.line] === state.who);
+const regionData = REG.map((_,r) => sailings.filter(s => s.reg === r));
+const plural = n => n.toLocaleString("en-US") + (n === 1 ? " sailing" : " sailings");
+
+function card(s) {
+  const [ports,t,h] = (PORTS[s.pi] || "").split("^");
+  const route = froms[s.from] + (s.ends >= 0 && s.ends !== s.from ? " to " + froms[s.ends] : " round trip");
+  return '<article class="sailing"><div class="date"><span>' + MON[+s.md.slice(0,2)] + '</span><b>' + +s.md.slice(2) + '</b></div>' +
+    '<div><div class="ship-line">' + link(s) + '<span class="tag ' + (s.n === 7 ? "seven" : "nights") + '">' + s.n + ' nights</span>' +
+    (s.inside > 1000 ? '<span class="tag over">slightly over $1,000</span>' : '') + '</div>' +
+    '<p class="route">' + esc(route) + ' <span class="line">· ' + esc(lines[s.line]) + '</span></p>' +
+    '<p class="ports">' + esc(ports) + '</p><div class="extra"><span>' + s.sea + (s.sea === 1 ? ' sea day' : ' sea days') + '</span>' +
+    (t ? '<span class="warn">Tender: ' + esc(t) + '</span>' : '') +
+    (h ? '<span class="warn">Hills: ' + esc(h) + '</span>' : '') + '</div></div>' +
+    '<div class="cost"><strong>' + money(s.inside) + '</strong><span class="inside">inside, per person</span>' +
+    (s.bal ? '<span>Balcony ' + money(s.bal) + '</span>' : '') + '</div></article>';
+}
+
+const regions = document.getElementById("regions");
+const sections = REG.map((name,r) => {
+  const el = document.createElement("details");
+  el.className = "region";
+  el.style.setProperty("--tint",TINTS[r]);
+  el.dataset.region = r;
+  el.innerHTML = '<summary><span class="icon" aria-hidden="true">' + ICONS[r] + '</span><div class="sumtext"><h3>' + esc(name) + '</h3><p></p></div><span class="chev" aria-hidden="true"></span></summary><div class="body"></div>';
+  regions.appendChild(el);
+  el.addEventListener("toggle",() => renderRegion(r));
+  return el;
+});
+
+function renderRegion(r) {
+  const el = sections[r], body = el.querySelector(".body");
+  if (!el.open) { body.innerHTML = ""; return; }
+  const shown = regionData[r].filter(ok);
+  let previous = -1, html = "";
+  for (const s of shown) {
+    const group = rank(s.line);
+    if (group !== previous) {
+      html += '<p class="group">' + ["Carnival","Princess","Other cruise lines"][group] + '</p>';
+      previous = group;
+    }
+    html += card(s);
+  }
+  body.innerHTML = html || '<p class="empty">Nothing here matches these filters.</p>';
+}
+
+function update() {
+  const filtered = state.long || state.cheap || state.who !== "All";
+  sections.forEach((el,r) => {
+    const all = regionData[r], shown = all.filter(ok);
+    const count = filtered ? shown.length + " of " + plural(all.length) : plural(all.length);
+    const under = shown.filter(s => s.inside <= 1000).length;
+    el.querySelector("summary p").textContent = count + " · " + under + " at $1,000 or less" +
+      (shown.length ? " · from " + money(Math.min(...shown.map(s => s.inside))) : "");
+    renderRegion(r);
+  });
+  document.getElementById("count").textContent = "Showing " + sailings.filter(ok).length.toLocaleString("en-US") + " of " + plural(sailings.length);
+  document.getElementById("long").setAttribute("aria-pressed",String(state.long));
+  document.getElementById("cheap").setAttribute("aria-pressed",String(state.cheap));
+  document.querySelectorAll("[data-line]").forEach(b => b.setAttribute("aria-pressed",String(b.dataset.line === state.who)));
+  document.getElementById("reset").hidden = !filtered;
+}
+document.getElementById("long").addEventListener("click",() => {state.long = !state.long; update();});
+document.getElementById("cheap").addEventListener("click",() => {state.cheap = !state.cheap; update();});
+document.querySelectorAll("[data-line]").forEach(b => b.addEventListener("click",() => {state.who = b.dataset.line; update();}));
+document.getElementById("reset").addEventListener("click",() => {state.long=false;state.cheap=false;state.who="All";update();});
+sections[0].open = true;
+update();
+</script>
+</body>
+</html>

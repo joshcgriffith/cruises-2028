@@ -116,6 +116,8 @@ summary{padding:14px;gap:11px}
 footer{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.segmented{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.segmented button{min-height:36px;padding:7px 13px;font-size:13px}
 </style>
 </head>
 <body>
@@ -167,6 +169,14 @@ footer{padding:18px}
 <button type="button" data-line="All" aria-pressed="true">All</button>
 <button type="button" data-line="Carnival" aria-pressed="false">Carnival</button>
 <button type="button" data-line="Princess" aria-pressed="false">Princess</button>
+<button type="button" data-line="Royal Caribbean" aria-pressed="false">Royal Caribbean</button>
+<button type="button" data-line="Celebrity" aria-pressed="false">Celebrity</button>
+<button type="button" data-line="Norwegian" aria-pressed="false">Norwegian</button>
+<button type="button" data-line="MSC" aria-pressed="false">MSC</button>
+<button type="button" data-line="Costa" aria-pressed="false">Costa</button>
+<button type="button" data-line="Holland America" aria-pressed="false">Holland America</button>
+<button type="button" data-line="Cunard" aria-pressed="false">Cunard</button>
+<button type="button" data-line="Virgin Voyages" aria-pressed="false">Virgin Voyages</button>
 </div>
 </div>
 <div class="filter-foot"><span id="count" aria-live="polite"></span><button type="button" class="reset" id="reset" hidden>Clear filters</button></div>

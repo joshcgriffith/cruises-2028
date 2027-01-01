@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Cruises, Late May 2028</title>
+<title>Cruises, May 22–July 2028</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fbfaf5;color:#294b55;font-family:"Nunito","Nunito Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5}
@@ -123,7 +123,7 @@ footer{padding:18px}
 <header class="hero">
 <div>
 <p class="eyebrow">A little time at sea</p>
-<h1>Cruises,<br>Late May 2028</h1>
+<h1>Cruises,<br>May 22–July 2028</h1>
 <p class="sub">7–10 night sailings outside the Caribbean, $1,400 or less per person inside</p>
 </div>
 <svg class="ship" viewBox="0 0 320 230" role="img" aria-label="Cartoon cruise ship on the ocean">
@@ -211,15 +211,15 @@ for (const g of L.slice(startG + 1)) {
     sailings.push({reg,line,ship,n,from,ends,pi,sea,md,inside:+ins,bal:bal ? +bal : null,url});
   }
 }
-sailings.splice(0, sailings.length, ...sailings.filter(x => x.md >= "0522" && x.md <= "0531"));
+sailings.splice(0, sailings.length, ...sailings.filter(x => x.md >= "0522"));
 sailings.sort((a,b) => rank(a.line)-rank(b.line) || a.md.localeCompare(b.md) || a.ship-b.ship);
 const link = s => '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(ships[s.ship]) + '</a>';
 const picks = [
-["Carnival Splendor","0524","9 nights round trip from Sydney, $804 inside. Great Barrier Reef: Airlie Beach, Cairns, Willis Island and Moreton Island, with 4 sea days. A long flight, so split it with rest nights."],
-["Rhapsody of the Seas","0527","7 nights round trip from Athens, $871 inside. Olympia, Alexandria in Egypt, and Santorini, with 2 sea days. Santorini is a tender port and very hilly."],
-["MSC Orchestra","0523","7 nights round trip from Athens, $910 inside. Greek Isles and Italy: Olympia, Cefalonia, Corfu, Bari and Santorini."],
-["Explorer of the Seas","0527","7 nights round trip from Ravenna, Italy, $936 inside. Mykonos, Athens, Santorini and Split, with 2 sea days."],
-["Freedom of the Seas","0528","7 nights round trip from Southampton, $936 inside. Paris (Le Havre), Bilbao, La Coruña and Vigo, with 2 sea days."]
+["Carnival Splendor","0605","9 nights round trip from Sydney, $692 inside, the cheapest 8–10 night exotic pick. South Pacific islands with 5 sea days. A long flight, so split it with rest nights."],
+["Carnival Panorama","0603","8 nights round trip from Los Angeles, $863 inside. Mexican Riviera: Puerto Vallarta, Mazatlán, La Paz and Cabo, with 3 sea days and a short flight from Knoxville. Cabo is a tender port."],
+["Carnival Splendor","0524","9 nights round trip from Sydney, $804 inside. Great Barrier Reef: Airlie Beach, Cairns, Willis Island and Moreton Island, with 4 sea days."],
+["Rhapsody of the Seas","0527","7 nights round trip from Athens, $871 inside. Olympia, Alexandria in Egypt, and Santorini. Santorini is a tender port and very hilly."],
+["Explorer of the Seas","0527","7 nights round trip from Ravenna, Italy, $936 inside. Mykonos, Athens, Santorini and Split, with 2 sea days."]
 ];
 document.getElementById("picks").innerHTML = picks.map(([ship,md,why]) => {
   const s = sailings.find(x => ships[x.ship] === ship && x.md === md);

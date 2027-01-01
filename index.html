@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Cruises, May–July 2028</title>
+<title>Cruises, Late May 2028</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fbfaf5;color:#294b55;font-family:"Nunito","Nunito Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5}
@@ -123,7 +123,7 @@ footer{padding:18px}
 <header class="hero">
 <div>
 <p class="eyebrow">A little time at sea</p>
-<h1>Cruises,<br>May–July 2028</h1>
+<h1>Cruises,<br>Late May 2028</h1>
 <p class="sub">7–10 night sailings outside the Caribbean, $1,400 or less per person inside</p>
 </div>
 <svg class="ship" viewBox="0 0 320 230" role="img" aria-label="Cartoon cruise ship on the ocean">
@@ -211,14 +211,15 @@ for (const g of L.slice(startG + 1)) {
     sailings.push({reg,line,ship,n,from,ends,pi,sea,md,inside:+ins,bal:bal ? +bal : null,url});
   }
 }
+sailings.splice(0, sailings.length, ...sailings.filter(x => x.md >= "0522" && x.md <= "0531"));
 sailings.sort((a,b) => rank(a.line)-rank(b.line) || a.md.localeCompare(b.md) || a.ship-b.ship);
 const link = s => '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(ships[s.ship]) + '</a>';
 const picks = [
-["Carnival Panorama","0520","8 nights from Los Angeles, $733 inside. Mexican Riviera: Puerto Vallarta, Mazatlán, La Paz and Cabo. Short flight from Knoxville and 3 sea days. Cabo is a tender port."],
-["Carnival Splendor","0515","9 nights from Sydney, $679 inside, the cheapest on this list, with 5 sea days. The flight is long, so plan rest-night stops the way the June 25 trip was split."],
-["Carnival Encounter","0520","8 nights from Brisbane, $731 inside, South Pacific islands including Mystery Island, which is a tender port."],
-["Carnival Splendor","0605","9 nights from Sydney, $692 inside, 5 sea days, South Pacific islands."],
-["Celebrity Edge","0504","8 nights, Honolulu to Vancouver, $956 inside, 5 sea days. It starts in Hawaii, so the flight out is to Honolulu."]
+["Carnival Splendor","0524","9 nights round trip from Sydney, $804 inside. Great Barrier Reef: Airlie Beach, Cairns, Willis Island and Moreton Island, with 4 sea days. A long flight, so split it with rest nights."],
+["Rhapsody of the Seas","0527","7 nights round trip from Athens, $871 inside. Olympia, Alexandria in Egypt, and Santorini, with 2 sea days. Santorini is a tender port and very hilly."],
+["MSC Orchestra","0523","7 nights round trip from Athens, $910 inside. Greek Isles and Italy: Olympia, Cefalonia, Corfu, Bari and Santorini."],
+["Explorer of the Seas","0527","7 nights round trip from Ravenna, Italy, $936 inside. Mykonos, Athens, Santorini and Split, with 2 sea days."],
+["Freedom of the Seas","0528","7 nights round trip from Southampton, $936 inside. Paris (Le Havre), Bilbao, La Coruña and Vigo, with 2 sea days."]
 ];
 document.getElementById("picks").innerHTML = picks.map(([ship,md,why]) => {
   const s = sailings.find(x => ships[x.ship] === ship && x.md === md);
@@ -251,6 +252,7 @@ const sections = REG.map((name,r) => {
   el.style.setProperty("--tint",TINTS[r]);
   el.dataset.region = r;
   el.innerHTML = '<summary><span class="icon" aria-hidden="true">' + ICONS[r] + '</span><div class="sumtext"><h3>' + esc(name) + '</h3><p></p></div><span class="chev" aria-hidden="true"></span></summary><div class="body"></div>';
+  if (!sailings.some(s => s.reg === r)) el.hidden = true;
   regions.appendChild(el);
   el.addEventListener("toggle",() => renderRegion(r));
   return el;
@@ -292,7 +294,7 @@ document.getElementById("long").addEventListener("click",() => {state.long = !st
 document.getElementById("cheap").addEventListener("click",() => {state.cheap = !state.cheap; update();});
 document.querySelectorAll("[data-line]").forEach(b => b.addEventListener("click",() => {state.who = b.dataset.line; update();}));
 document.getElementById("reset").addEventListener("click",() => {state.long=false;state.cheap=false;state.who="All";update();});
-sections[0].open = true;
+(sections.find(e => !e.hidden) || sections[0]).open = true;
 update();
 </script>
 </body>
